@@ -29,6 +29,9 @@
 - One `page.tsx` per resolved URL — `app/page.tsx` and `app/(public)/page.tsx` cannot coexist (conflict)
 - After deleting a `page.tsx`, clear `.next/` cache before running `tsc --noEmit` or the old file lingers
 
+## Behind a Reverse Proxy
+- Never build a redirect from `request.url` in a route handler: it holds the internal address (`localhost:3000`). Use `redirectTo()` from `lib/redirectTo.ts`
+
 ## Images
 - Use plain `<img>` with `{/* eslint-disable-next-line @next/next/no-img-element */}` instead of `next/image`
 - Avoids needing `remotePatterns` in `next.config.mjs` for arbitrary external image URLs

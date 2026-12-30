@@ -1,12 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { redirectTo } from "@/lib/redirectTo";
 
 const COOKIE_NAME = "admin_session";
 
-export async function POST(request: NextRequest) {
-  const response = NextResponse.redirect(
-    new URL("/admin/login", request.url),
-    { status: 303 }
-  );
+export async function POST() {
+  const response = redirectTo("/admin/login");
   response.cookies.delete(COOKIE_NAME);
   return response;
 }

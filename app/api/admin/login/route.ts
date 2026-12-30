@@ -1,5 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { createHmac } from "crypto";
+import { redirectTo } from "@/lib/redirectTo";
 
 const SESSION_PAYLOAD = "admin-authenticated-v1";
 const COOKIE_NAME = "admin_session";
@@ -14,17 +15,11 @@ export async function POST(request: NextRequest) {
   const password = formData.get("password") as string;
 
   if (!password || password !== process.env.ADMIN_PASSWORD) {
-    return NextResponse.redirect(
-      new URL("/admin/login?error=1", request.url),
-      { status: 303 }
-    );
+    return redirectTo("/admin/login?error=1");
   }
 
   const token = generateToken();
-  const response = NextResponse.redirect(
-    new URL("/admin/products", request.url),
-    { status: 303 }
-  );
+  const response = redirectTo("/admin/products");
   response.cookies.set(COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

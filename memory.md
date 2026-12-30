@@ -37,6 +37,11 @@ Feature-complete per PRD.md. All 11 user stories (US-001–US-011) are done. Any
 - `SESSION_SECRET` — HMAC secret for session cookie signing
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONTACT_TO` — Nodemailer config
 
+## Deployment
+- Self-hosted with Docker behind nginx: `deploy/deploy.sh`, steps in `deploy/README.md`
+- Database and product images are in Supabase (Postgres + Storage bucket `product-images`)
+- `SITE_URL` must be set at build time and at runtime
+
 ## Dev Environment Notes
 - Run `NODE_TLS_REJECT_UNAUTHORIZED=0 npx prisma ...` on corporate proxy machines
 - Clear `.next/` cache after deleting page files before running `tsc --noEmit`

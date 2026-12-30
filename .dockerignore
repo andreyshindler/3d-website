@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+app/generated
+.env*
+.vercel
+.claude
+logs
+*.db

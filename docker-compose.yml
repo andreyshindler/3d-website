@@ -1,0 +1,17 @@
+name: kedem-3d-print
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+    env_file: .env.production
+    ports:
+      # Loopback only: visitors come in through nginx.
+      - "127.0.0.1:${APP_PORT:-3010}:3000"
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"

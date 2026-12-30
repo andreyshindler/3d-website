@@ -3,6 +3,9 @@ import CatalogGrid from "./CatalogGrid";
 import { getLocale } from "@/lib/locale";
 import { getTranslations } from "@/lib/i18n";
 
+// Render per request so that the build does not need a database connection.
+export const dynamic = "force-dynamic";
+
 export default async function CatalogPage() {
   const t = getTranslations(getLocale());
   const products = await prisma.product.findMany({
